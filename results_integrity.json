@@ -1,0 +1,386 @@
+{
+  "n_total": 9661,
+  "n_test_oos": 6010,
+  "threshold_top5_score": 47.4,
+  "filter_impact_oos": [
+    {
+      "segment": "Tous les matchs (aucun filtre)",
+      "n": 6010,
+      "logloss_open": 0.9658,
+      "logloss_close": 0.9635,
+      "ll_gain_open_to_close": 0.0022,
+      "accuracy_pct": 54.63,
+      "avg_max_dp_pct": 2.5,
+      "avg_book_disp_pct": 8.24,
+      "roi_favorite_pct": -0.03
+    },
+    {
+      "segment": "Sains (exclu top 5% anomalies)",
+      "n": 5709,
+      "logloss_open": 0.9659,
+      "logloss_close": 0.9645,
+      "ll_gain_open_to_close": 0.0014,
+      "accuracy_pct": 54.55,
+      "avg_max_dp_pct": 2.3,
+      "avg_book_disp_pct": 7.98,
+      "roi_favorite_pct": -0.03
+    },
+    {
+      "segment": "Très sains (exclu top 15% anomalies)",
+      "n": 5108,
+      "logloss_open": 0.9695,
+      "logloss_close": 0.9692,
+      "ll_gain_open_to_close": 0.0003,
+      "accuracy_pct": 54.21,
+      "avg_max_dp_pct": 2.05,
+      "avg_book_disp_pct": 7.7,
+      "roi_favorite_pct": -0.12
+    },
+    {
+      "segment": "Uniquement Top 5% Anomalies",
+      "n": 301,
+      "logloss_open": 0.9627,
+      "logloss_close": 0.9453,
+      "ll_gain_open_to_close": 0.0174,
+      "accuracy_pct": 56.15,
+      "avg_max_dp_pct": 6.3,
+      "avg_book_disp_pct": 13.2,
+      "roi_favorite_pct": 0.02
+    },
+    {
+      "segment": "Uniquement Top 1% Anomalies extrêmes",
+      "n": 61,
+      "logloss_open": 0.993,
+      "logloss_close": 0.9467,
+      "ll_gain_open_to_close": 0.0463,
+      "accuracy_pct": 52.46,
+      "avg_max_dp_pct": 8.53,
+      "avg_book_disp_pct": 18.41,
+      "roi_favorite_pct": -1.85
+    }
+  ],
+  "underdog_steam_prediction_test": [
+    {
+      "segment": "Gros mouvement vers outsider (Δp ≥ +5%)",
+      "n": 96,
+      "win_pct": 37.5,
+      "avg_open_prob_pct": 27.03,
+      "roi_at_open_pct": 29.36,
+      "p_val_open": 0.108,
+      "roi_at_close_pct": 3.62,
+      "p_val_close": 0.8004
+    },
+    {
+      "segment": "Mouvement fort vers outsider (Δp ≥ +3%)",
+      "n": 422,
+      "win_pct": 30.81,
+      "avg_open_prob_pct": 25.92,
+      "roi_at_open_pct": 8.24,
+      "p_val_open": 0.3186,
+      "roi_at_close_pct": -7.38,
+      "p_val_close": 0.291
+    },
+    {
+      "segment": "Mouvement normal outsider (-1% à +1%)",
+      "n": 2312,
+      "win_pct": 18.99,
+      "avg_open_prob_pct": 21.2,
+      "roi_at_open_pct": -16.28,
+      "p_val_open": 0.0001,
+      "roi_at_close_pct": -15.5,
+      "p_val_close": 0.0002
+    }
+  ],
+  "draw_steam_prediction_test": [
+    {
+      "segment": "Chute forte sur le nul (Δp_D ≥ +3%)",
+      "n": 124,
+      "draw_pct": 33.87,
+      "roi_at_open_pct": 46.72,
+      "p_val_open": 0.0154,
+      "roi_at_close_pct": 25.65,
+      "p_val_close": 0.114
+    },
+    {
+      "segment": "Chute modérée sur le nul (Δp_D ≥ +2%)",
+      "n": 465,
+      "draw_pct": 26.45,
+      "roi_at_open_pct": 3.33,
+      "p_val_open": 0.687,
+      "roi_at_close_pct": -7.51,
+      "p_val_close": 0.304
+    },
+    {
+      "segment": "Nul stable (-1% à +1%)",
+      "n": 3694,
+      "draw_pct": 26.69,
+      "roi_at_open_pct": 2.66,
+      "p_val_open": 0.3609,
+      "roi_at_close_pct": 2.66,
+      "p_val_close": 0.3611
+    }
+  ],
+  "top_historical_outliers_anonymized_note": "Écarts statistiques purement mathématiques (causes fréquentes : blessures tardives, rotations, cartons rouges, météo). Aucune accusation de fraude.",
+  "top_historical_outliers": [
+    {
+      "date": "2025-05-17",
+      "league": "F1",
+      "match": "Lens vs Monaco",
+      "score": "4-0",
+      "ftr": "H",
+      "dp_actual_pts": 12.31,
+      "max_abs_dp_pts": 13.06,
+      "book_disp_pct": 3.43,
+      "red_cards": 1,
+      "pre_risk_score": 92.7,
+      "forensic_score": 74.3
+    },
+    {
+      "date": "2024-11-02",
+      "league": "F1",
+      "match": "St Etienne vs Strasbourg",
+      "score": "2-0",
+      "ftr": "H",
+      "dp_actual_pts": 11.78,
+      "max_abs_dp_pts": 14.85,
+      "book_disp_pct": 27.31,
+      "red_cards": 0,
+      "pre_risk_score": 100.0,
+      "forensic_score": 71.8
+    },
+    {
+      "date": "2026-04-19",
+      "league": "F1",
+      "match": "Strasbourg vs Rennes",
+      "score": "0-3",
+      "ftr": "A",
+      "dp_actual_pts": 13.11,
+      "max_abs_dp_pts": 13.11,
+      "book_disp_pct": 39.04,
+      "red_cards": 0,
+      "pre_risk_score": 88.9,
+      "forensic_score": 67.6
+    },
+    {
+      "date": "2024-05-26",
+      "league": "I1",
+      "match": "Atalanta vs Torino",
+      "score": "3-0",
+      "ftr": "H",
+      "dp_actual_pts": 13.11,
+      "max_abs_dp_pts": 13.11,
+      "book_disp_pct": 5.28,
+      "red_cards": 0,
+      "pre_risk_score": 87.5,
+      "forensic_score": 67.5
+    },
+    {
+      "date": "2025-05-18",
+      "league": "SP1",
+      "match": "Ath Madrid vs Betis",
+      "score": "4-1",
+      "ftr": "H",
+      "dp_actual_pts": 12.46,
+      "max_abs_dp_pts": 12.46,
+      "book_disp_pct": 5.75,
+      "red_cards": 0,
+      "pre_risk_score": 70.5,
+      "forensic_score": 58.6
+    },
+    {
+      "date": "2024-08-26",
+      "league": "SP1",
+      "match": "Villarreal vs Celta",
+      "score": "4-3",
+      "ftr": "H",
+      "dp_actual_pts": 9.54,
+      "max_abs_dp_pts": 9.54,
+      "book_disp_pct": 4.05,
+      "red_cards": 0,
+      "pre_risk_score": 84.2,
+      "forensic_score": 57.9
+    },
+    {
+      "date": "2026-04-11",
+      "league": "SP1",
+      "match": "Sevilla vs Ath Madrid",
+      "score": "2-1",
+      "ftr": "H",
+      "dp_actual_pts": 8.47,
+      "max_abs_dp_pts": 8.47,
+      "book_disp_pct": 43.5,
+      "red_cards": 0,
+      "pre_risk_score": 86.4,
+      "forensic_score": 56.7
+    },
+    {
+      "date": "2025-05-18",
+      "league": "SP1",
+      "match": "Sociedad vs Girona",
+      "score": "3-2",
+      "ftr": "H",
+      "dp_actual_pts": 11.08,
+      "max_abs_dp_pts": 11.08,
+      "book_disp_pct": 7.24,
+      "red_cards": 0,
+      "pre_risk_score": 73.6,
+      "forensic_score": 56.4
+    }
+  ],
+  "by_league": {
+    "D1": {
+      "n": 1044,
+      "pct_flagged_top5": 5.56,
+      "avg_max_dp_pts": 2.51,
+      "avg_book_disp_pct": 8.38
+    },
+    "E0": {
+      "n": 1310,
+      "pct_flagged_top5": 3.82,
+      "avg_max_dp_pts": 2.42,
+      "avg_book_disp_pct": 8.14
+    },
+    "F1": {
+      "n": 1044,
+      "pct_flagged_top5": 7.09,
+      "avg_max_dp_pts": 2.77,
+      "avg_book_disp_pct": 7.93
+    },
+    "I1": {
+      "n": 1300,
+      "pct_flagged_top5": 4.38,
+      "avg_max_dp_pts": 2.43,
+      "avg_book_disp_pct": 8.35
+    },
+    "SP1": {
+      "n": 1312,
+      "pct_flagged_top5": 4.73,
+      "avg_max_dp_pts": 2.44,
+      "avg_book_disp_pct": 8.37
+    }
+  },
+  "live_fixtures_scan": [
+    {
+      "league": "SC0",
+      "date": "30/12/2026",
+      "time": "19:45",
+      "home": "Rangers",
+      "away": "Dundee",
+      "vig_pct": 7.27,
+      "max_vs_avg_pct": 15.25,
+      "bfe_vs_avg_pts": 2.29,
+      "risk_score": 68.6,
+      "status": "Anomalie forte (à vérifier)"
+    },
+    {
+      "league": "E1",
+      "date": "29/12/2026",
+      "time": "19:45",
+      "home": "West Brom",
+      "away": "Preston",
+      "vig_pct": 6.64,
+      "max_vs_avg_pct": 11.93,
+      "bfe_vs_avg_pts": 2.02,
+      "risk_score": 55.1,
+      "status": "Anomalie forte (à vérifier)"
+    },
+    {
+      "league": "E1",
+      "date": "29/12/2026",
+      "time": "19:45",
+      "home": "Middlesbrough",
+      "away": "Bolton",
+      "vig_pct": 6.68,
+      "max_vs_avg_pct": 8.7,
+      "bfe_vs_avg_pts": 2.05,
+      "risk_score": 46.4,
+      "status": "Vigilance"
+    },
+    {
+      "league": "E1",
+      "date": "29/12/2026",
+      "time": "19:45",
+      "home": "Watford",
+      "away": "Wolves",
+      "vig_pct": 6.52,
+      "max_vs_avg_pct": 10.76,
+      "bfe_vs_avg_pts": 1.09,
+      "risk_score": 45.3,
+      "status": "Vigilance"
+    },
+    {
+      "league": "P1",
+      "date": "29/12/2026",
+      "time": "20:45",
+      "home": "Benfica",
+      "away": "Sp Lisbon",
+      "vig_pct": 7.55,
+      "max_vs_avg_pct": 6.03,
+      "bfe_vs_avg_pts": 1.98,
+      "risk_score": 41.9,
+      "status": "Vigilance"
+    },
+    {
+      "league": "E1",
+      "date": "29/12/2026",
+      "time": "18:00",
+      "home": "Wrexham",
+      "away": "Blackburn",
+      "vig_pct": 6.53,
+      "max_vs_avg_pct": 10.86,
+      "bfe_vs_avg_pts": 0.45,
+      "risk_score": 41.4,
+      "status": "Vigilance"
+    },
+    {
+      "league": "E0",
+      "date": "30/12/2026",
+      "time": "19:30",
+      "home": "Man United",
+      "away": "Sunderland",
+      "vig_pct": 6.48,
+      "max_vs_avg_pct": 8.21,
+      "bfe_vs_avg_pts": 1.2,
+      "risk_score": 38.7,
+      "status": "Vigilance"
+    },
+    {
+      "league": "E1",
+      "date": "29/12/2026",
+      "time": "19:45",
+      "home": "Norwich",
+      "away": "Charlton",
+      "vig_pct": 6.38,
+      "max_vs_avg_pct": 5.75,
+      "bfe_vs_avg_pts": 1.77,
+      "risk_score": 35.1,
+      "status": "Vigilance"
+    },
+    {
+      "league": "E0",
+      "date": "30/12/2026",
+      "time": "20:15",
+      "home": "Ipswich",
+      "away": "Chelsea",
+      "vig_pct": 6.2,
+      "max_vs_avg_pct": 6.85,
+      "bfe_vs_avg_pts": 1.37,
+      "risk_score": 34.9,
+      "status": "Normal"
+    },
+    {
+      "league": "SC0",
+      "date": "30/12/2026",
+      "time": "19:45",
+      "home": "Dundee United",
+      "away": "Celtic",
+      "vig_pct": 7.05,
+      "max_vs_avg_pct": 4.7,
+      "bfe_vs_avg_pts": 1.76,
+      "risk_score": 34.8,
+      "status": "Normal"
+    }
+  ],
+  "live_total_scanned": 31,
+  "live_flagged_count": 8
+}

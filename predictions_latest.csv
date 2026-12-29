@@ -1,0 +1,80 @@
+Sport,Ligue,Date,Heure,Domicile,Exterieur,Favori,Prob_Favori,Score_Exact_Pred,Total_Attendu,Corners_Attendus,Confiance_0_100,Risque_Anomalie,Statut_Integrite,Meilleur_Signal,EV_Blend_Pct,Kelly_Quart_Pct,Alertes
+Football,Championship,2026-12-29,18:00,Wrexham,Blackburn,1 Wrexham,49.6%,1-1,2.48,9.9,59.8,41.4,Vigilance,Under 2.5,-0.47,0.0,📉 Signal régression xG/SoT : Extérieur sous-récompensé récemment vs Domicile en sur-régime. | 🛡️ Vigilance marché (41.4/100) — écart BFE/books
+Football,Liga Portugal,2026-12-29,18:45,Casa Pia,Famalicao,2 Famalicao,50.8%,0-1,2.35,9.8,70.0,25.0,Normal,2 (Ext.),11.84,1.78,⚠️ Écart brut extrême (+35.3%) sur 2 (Ext.) : vérifiez les blessures/compositions avant toute décision !
+Football,Premier League,2026-12-29,19:30,Hull,Leeds,1 Hull,42.2%,1-1,2.20,10.02,65.6,26.5,Normal,Under 2.5,4.23,1.27,
+Football,Premier League,2026-12-29,19:30,Tottenham,Brighton,2 Brighton,42.9%,1-1,2.67,10.34,65.1,18.6,Normal,Under 2.5,1.65,0.37,📈 Signal régression xG/SoT : Domicile sous-récompensé récemment vs Extérieur en sur-régime.
+Football,Championship,2026-12-29,19:45,Bristol City,Stoke,2 Stoke,39.2%,1-1,2.48,10.8,68.9,33.0,Normal,1 (Dom.),1.95,0.21,🚩 Volume corners élevé (10.8 attendus · 62% Over 9.5).
+Football,Championship,2026-12-29,19:45,Burnley,Lincoln,1 Burnley,47.5%,1-1,2.92,10.06,61.1,29.1,Normal,Over 2.5,2.46,0.64,
+Football,Championship,2026-12-29,19:45,Derby,Sheffield United,2 Sheffield United,39.0%,1-1,2.60,9.94,71.3,23.9,Normal,1 (Dom.),5.01,0.51,
+Football,Championship,2026-12-29,19:45,Middlesbrough,Bolton,1 Middlesbrough,61.3%,2-1,3.32,10.22,51.6,46.4,Vigilance,X (Nul),5.83,0.31,⚠️ Zone FLB à risque (cote 5.7) : marge bookmaker historiquement punitive. | 🛡️ Vigilance marché (46.4/100) — écart BFE/books
+Football,Championship,2026-12-29,19:45,Millwall,Portsmouth,1 Millwall,46.8%,1-1,2.41,10.67,62.6,26.6,Normal,2 (Ext.),4.28,0.31,🚩 Volume corners élevé (10.67 attendus · 60% Over 9.5).
+Football,Championship,2026-12-29,19:45,Norwich,Charlton,1 Norwich,56.3%,1-1,2.71,10.33,71.1,35.1,Vigilance,Under 2.5,5.25,0.95,🛡️ Vigilance marché (35.1/100) — écart BFE/books
+Football,Championship,2026-12-29,19:45,Swansea,QPR,1 Swansea,47.7%,1-1,2.81,10.76,65.7,31.3,Normal,Under 2.5,3.07,0.57,🚩 Volume corners élevé (10.76 attendus · 62% Over 9.5).
+Football,Championship,2026-12-29,19:45,Watford,Wolves,2 Wolves,52.0%,1-1,2.85,10.24,57.8,45.3,Vigilance,Under 2.5,1.12,0.22,🛡️ Vigilance marché (45.3/100) — écart BFE/books
+Football,Championship,2026-12-29,19:45,West Brom,Preston,1 West Brom,56.3%,1-0,2.32,10.78,72.2,55.1,Anomalie forte (à vérifier),Under 2.5,9.29,1.97,⚠️ Écart brut extrême (+28.6%) sur Under 2.5 : vérifiez les blessures/compositions avant toute décision ! | 🚩 Volume corners élevé (10.78 attendus · 61% Over 9.5). | 🛡️ Anomalie marché forte (55.1/100) — vérifier compos/blessures
+Football,Championship,2026-12-29,20:00,Birmingham,Cardiff,1 Birmingham,52.5%,1-1,3.51,11.09,58.0,26.1,Normal,Under 2.5,2.38,0.25,🚩 Volume corners élevé (11.09 attendus · 65% Over 9.5).
+Football,Premier League,2026-12-29,20:15,Everton,Man City,2 Man City,51.6%,1-1,2.70,10.71,68.8,31.8,Normal,X (Nul),6.71,0.48,🚩 Volume corners élevé (10.71 attendus · 62% Over 9.5).
+Football,Championship,2026-12-29,20:15,Southampton,West Ham,1 Southampton,41.4%,1-1,3.35,11.07,58.6,22.8,Normal,Over 2.5,1.46,0.58,📉 Signal régression xG/SoT : Extérieur sous-récompensé récemment vs Domicile en sur-régime. | 🚩 Volume corners élevé (11.07 attendus · 65% Over 9.5).
+Football,Liga Portugal,2026-12-29,20:45,Benfica,Sp Lisbon,1 Benfica,47.1%,1-1,3.32,9.4,64.8,41.9,Vigilance,Over 2.5,1.5,0.6,🛡️ Vigilance marché (41.9/100) — écart BFE/books
+Football,Premier League,2026-12-30,19:30,Coventry,Brentford,2 Brentford,56.6%,1-1,3.24,9.78,56.8,29.8,Normal,Over 2.5,0.73,0.28,📈 Signal régression xG/SoT : Domicile sous-récompensé récemment vs Extérieur en sur-régime.
+Football,Premier League,2026-12-30,19:30,Crystal Palace,Bournemouth,2 Bournemouth,41.2%,1-1,2.92,10.44,58.1,27.7,Normal,Under 2.5,0.04,0.01,📉 Signal régression xG/SoT : Extérieur sous-récompensé récemment vs Domicile en sur-régime.
+Football,Premier League,2026-12-30,19:30,Fulham,Arsenal,2 Arsenal,55.8%,1-1,2.50,10.07,74.0,30.6,Normal,Under 2.5,5.18,1.14,
+Football,Premier League,2026-12-30,19:30,Man United,Sunderland,1 Man United,47.3%,1-1,2.71,10.13,70.2,38.7,Vigilance,Under 2.5,3.7,0.72,📈 Signal régression xG/SoT : Domicile sous-récompensé récemment vs Extérieur en sur-régime. | 🛡️ Vigilance marché (38.7/100) — écart BFE/books
+Football,Premier League,2026-12-30,19:30,Newcastle,Nott'm Forest,1 Newcastle,47.0%,1-1,2.74,9.55,60.5,20.3,Normal,Under 2.5,-0.18,0.0,📉 Signal régression xG/SoT : Extérieur sous-récompensé récemment vs Domicile en sur-régime.
+Football,Scottish Prem.,2026-12-30,19:45,Aberdeen,Motherwell,2 Motherwell,43.4%,1-1,2.45,10.89,68.6,28.0,Normal,Under 2.5,7.83,1.58,⚠️ Écart brut extrême (+24.4%) sur Under 2.5 : vérifiez les blessures/compositions avant toute décision ! | 🚩 Volume corners élevé (10.89 attendus · 64% Over 9.5).
+Football,Scottish Prem.,2026-12-30,19:45,Dundee United,Celtic,2 Celtic,60.8%,1-2,3.17,11.56,68.0,34.8,Normal,Under 2.5,8.8,0.96,⚠️ Écart brut extrême (+27.4%) sur Under 2.5 : vérifiez les blessures/compositions avant toute décision ! | 🚩 Volume corners élevé (11.56 attendus · 70% Over 9.5).
+Football,Scottish Prem.,2026-12-30,19:45,Hibernian,St Mirren,1 Hibernian,53.3%,1-0,2.53,10.24,65.5,27.6,Normal,Under 2.5,6.6,1.29,⚠️ Écart brut extrême (+22.5%) sur Under 2.5 : vérifiez les blessures/compositions avant toute décision !
+Football,Scottish Prem.,2026-12-30,19:45,Kilmarnock,Falkirk,2 Falkirk,43.6%,1-1,2.96,10.96,65.5,26.2,Normal,2 (Ext.),14.01,1.52,⚠️ Écart brut extrême (+43.8%) sur 2 (Ext.) : vérifiez les blessures/compositions avant toute décision ! | 📈 Signal régression xG/SoT : Domicile sous-récompensé récemment vs Extérieur en sur-régime. | 🚩 Volume corners élevé (10.96 attendus · 65% Over 9.5).
+Football,Scottish Prem.,2026-12-30,19:45,Rangers,Dundee,1 Rangers,74.8%,2-0,3.38,10.44,53.9,68.6,Anomalie forte (à vérifier),Under 2.5,5.57,0.55,⚠️ Écart brut extrême (+21.9%) sur Under 2.5 : vérifiez les blessures/compositions avant toute décision ! | 📉 Signal régression xG/SoT : Extérieur sous-récompensé récemment vs Domicile en sur-régime. | 🛡️ Anomalie marché forte (68.6/100) — vérifier compos/blessures
+Football,Scottish Prem.,2026-12-30,19:45,St Johnstone,Hearts,2 Hearts,66.7%,1-2,4.19,10.69,59.4,33.6,Normal,2 (Ext.),1.57,0.62,🚩 Volume corners élevé (10.69 attendus · 62% Over 9.5).
+Football,Premier League,2026-12-30,20:15,Aston Villa,Liverpool,1 Aston Villa,38.4%,1-1,3.08,10.57,63.0,23.2,Normal,Under 2.5,6.81,0.87,⚠️ Écart brut extrême (+20.3%) sur Under 2.5 : vérifiez les blessures/compositions avant toute décision !
+Football,Premier League,2026-12-30,20:15,Ipswich,Chelsea,2 Chelsea,58.1%,1-1,3.31,9.68,66.0,34.9,Normal,Over 2.5,2.01,0.75,
+Football,Liga Portugal,2026-12-30,20:15,Estoril,Alverca,2 Alverca,38.2%,1-1,2.77,9.71,60.6,31.5,Normal,Over 2.5,-0.15,0.0,
+NHL,NHL,2026-12-29,00:00 UTC,MTL,CBJ,MTL,58.2%,3-2,5.97,,57.4,OT/SO 17%,,,
+NHL,NHL,2026-12-29,00:00 UTC,OTT,DAL,OTT,52.4%,3-2,5.78,,52.2,OT/SO 17%,,,
+NHL,NHL,2026-12-29,00:00 UTC,TBL,NSH,TBL,58.8%,3-2,6.16,,57.9,OT/SO 16%,,,
+NHL,NHL,2026-12-29,00:00 UTC,NYR,DET,NYR,61.2%,3-2,5.9,,71.1,OT/SO 16%,,,🔋 Fort signal Fatigue NHL : Extérieur en Back-to-Back (+12.3 pts d'avantage domicile historiquement).
+NHL,NHL,2026-12-29,00:00 UTC,PIT,CAR,CAR,62.5%,2-3,6.71,,61.2,OT/SO 15%,,,🔋 Fort signal Fatigue NHL : Extérieur en Back-to-Back (+12.3 pts d'avantage domicile historiquement).
+NHL,NHL,2026-12-29,01:00 UTC,CHI,VGK,VGK,58.2%,2-3,5.99,,57.4,OT/SO 16%,,,🔋 Fort signal Fatigue NHL : Extérieur en Back-to-Back (+12.3 pts d'avantage domicile historiquement).
+NHL,NHL,2026-12-29,01:00 UTC,CGY,SJS,CGY,57.3%,3-2,6.07,,67.6,OT/SO 16%,,,🔋 Fort signal Fatigue NHL : Extérieur en Back-to-Back (+12.3 pts d'avantage domicile historiquement).
+NHL,NHL,2026-12-29,02:00 UTC,COL,STL,COL,64.1%,3-2,6.28,,62.7,OT/SO 15%,,,
+NHL,NHL,2026-12-29,02:00 UTC,UTA,NJD,NJD,51.5%,2-3,6.27,,51.3,OT/SO 16%,,,
+NHL,NHL,2026-12-29,02:40 UTC,SEA,PHI,PHI,50.5%,2-3,6.03,,50.5,OT/SO 17%,,,
+NHL,NHL,2026-12-29,03:00 UTC,ANA,TOR,ANA,56.5%,4-3,6.96,,55.8,OT/SO 16%,,,
+NHL,NHL,2026-12-30,21:00 UTC,NYI,WSH,WSH,53.5%,2-3,6.02,,53.1,OT/SO 17%,,,
+NHL,NHL,2026-12-30,00:00 UTC,FLA,BUF,FLA,52.4%,3-2,6.51,,52.2,OT/SO 16%,,,
+NHL,NHL,2026-12-30,00:30 UTC,BOS,EDM,EDM,53.2%,2-3,6.39,,52.9,OT/SO 16%,,,
+NHL,NHL,2026-12-30,02:30 UTC,VAN,SEA,SEA,60.3%,2-3,6.46,,59.2,OT/SO 16%,,,
+NHL,NHL,2026-12-30,03:00 UTC,LAK,TOR,LAK,59.3%,3-2,5.94,,58.4,OT/SO 17%,,,
+NHL,NHL,2026-12-31,19:00 UTC,OTT,PIT,OTT,63.6%,3-2,6.44,,62.2,OT/SO 16%,,,
+NHL,NHL,2026-12-31,19:00 UTC,DET,CAR,CAR,67.3%,2-3,6.14,,65.6,OT/SO 15%,,,
+NHL,NHL,2026-12-31,19:00 UTC,TBL,MTL,TBL,56.5%,3-2,6.08,,55.8,OT/SO 17%,,,
+NHL,NHL,2026-12-31,19:00 UTC,CBJ,WSH,WSH,54.9%,2-3,6.43,,54.4,OT/SO 16%,,,
+NHL,NHL,2026-12-31,20:00 UTC,VGK,STL,VGK,55.8%,3-2,6.13,,55.2,OT/SO 16%,,,
+NHL,NHL,2026-12-31,23:00 UTC,UTA,COL,COL,59.1%,2-3,6.28,,58.2,OT/SO 16%,,,
+NHL,NHL,2026-12-31,01:00 UTC,CGY,WPG,WPG,56.0%,2-3,5.58,,55.4,OT/SO 17%,,,
+NHL,NHL,2026-12-31,02:00 UTC,DAL,NYR,DAL,61.6%,3-2,5.86,,60.5,OT/SO 17%,,,
+NBA,NBA,2026-12-29,00:00 UTC,ATL,CHI,ATL,55.9%,114-112,226.7,,53.6,Spread -5.5,,,🎯 Écart Total vs DraftKings (233.5) : -6.8 pts (UNDER).
+NBA,NBA,2026-12-29,00:00 UTC,CHA,ORL,CHA,52.6%,110-109,219.8,,50.5,Spread -1.5,,,🎯 Écart Total vs DraftKings (204.5) : +15.3 pts (OVER).
+NBA,NBA,2026-12-29,00:00 UTC,IND,LAC,IND,73.9%,117-108,224.8,,70.7,Spread -6.5,,,
+NBA,NBA,2026-12-29,01:00 UTC,DAL,MIA,DAL,66.7%,118-112,230.0,,63.9,Spread 1.5,,,📐 Écart Spread vs DraftKings : +7.4 pts en faveur de DAL.
+NBA,NBA,2026-12-29,01:00 UTC,MEM,SAS,SAS,52.2%,108-109,217.4,,50.1,Spread 4.5,,,📐 Écart Spread vs DraftKings : +3.7 pts en faveur de MEM.
+NBA,NBA,2026-12-29,01:00 UTC,OKC,MIL,OKC,77.8%,117-107,223.8,,74.4,Spread -12.5,,,
+NBA,NBA,2026-12-29,03:00 UTC,POR,BKN,POR,57.1%,111-108,219.0,,54.7,Spread -7.5,,,📐 Écart Spread vs DraftKings : -5.1 pts en faveur de BKN.
+NBA,NBA,2026-12-29,03:00 UTC,SAC,PHI,PHI,58.9%,111-114,224.9,,56.5,Spread 9.5,,,📐 Écart Spread vs DraftKings : +6.4 pts en faveur de SAC.
+NBA,NBA,2026-12-29,03:30 UTC,LAL,HOU,LAL,50.2%,113-113,225.5,,48.2,Spread 3.5,,,📐 Écart Spread vs DraftKings : +3.6 pts en faveur de LAL.
+NBA,NBA,2026-12-30,00:00 UTC,DET,NOP,DET,71.9%,114-106,220.8,,68.8,Spread None,,,
+NBA,NBA,2026-12-30,00:30 UTC,TOR,WAS,TOR,60.2%,112-109,220.9,,57.7,Spread None,,,
+NBA,NBA,2026-12-30,01:00 UTC,CHI,BOS,BOS,62.0%,112-116,228.1,,59.4,Spread None,,,
+NBA,NBA,2026-12-30,02:00 UTC,PHX,PHI,PHX,56.7%,112-110,222.4,,54.4,Spread None,,,
+NBA,NBA,2026-12-30,02:00 UTC,UTA,NYK,UTA,51.1%,113-113,225.9,,49.0,Spread None,,,
+NBA,NBA,2026-12-30,03:00 UTC,GSW,HOU,HOU,58.3%,111-114,225.2,,55.9,Spread None,,,
+NBA,NBA,2026-12-31,18:00 UTC,CHA,SAS,SAS,58.8%,108-111,218.8,,56.4,Spread None,,,
+NBA,NBA,2026-12-31,20:00 UTC,ATL,MIL,ATL,73.3%,116-107,223.3,,70.1,Spread None,,,
+NBA,NBA,2026-12-31,20:00 UTC,CLE,LAC,CLE,69.4%,117-110,227.4,,66.5,Spread None,,,
+NBA,NBA,2026-12-31,20:00 UTC,IND,ORL,IND,55.1%,111-110,220.9,,52.8,Spread None,,,
+NBA,NBA,2026-12-31,21:00 UTC,MIN,DEN,MIN,56.4%,114-111,224.8,,54.1,Spread None,,,
+NBA,NBA,2026-12-31,23:00 UTC,SAC,BKN,BKN,57.7%,110-113,222.6,,55.3,Spread None,,,
+NBA,NBA,2026-12-31,01:00 UTC,NOP,LAL,LAL,62.0%,109-113,222.7,,59.4,Spread None,,,
+NBA,NBA,2026-12-31,01:00 UTC,OKC,MIA,OKC,65.2%,117-111,228.3,,62.4,Spread None,,,
+NBA,NBA,2026-12-31,02:00 UTC,PHX,NYK,PHX,56.1%,111-109,220.1,,53.8,Spread None,,,

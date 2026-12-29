@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratoire Mathématique Sportif — Football, NHL &amp; NBA</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .tab-btn[data-active="true"] {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .heatmap-cell {
+      transition: transform 120ms ease, opacity 120ms ease;
+    }
+    .heatmap-cell:hover {
+      transform: scale(1.06);
+      z-index: 2;
+      position: relative;
+    }
+    input[type="range"] {
+      accent-color: var(--primary);
+    }
+    .mono { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">Analyse Quantitative · Backtests Hors Échantillon</div>
+        <h1 class="text-xl sm:text-2xl font-bold mt-0.5">Laboratoire Mathématique Sportif</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+          Modèles probabilistes calibrés sur <strong class="text-[var(--foreground)]">30 256 matchs réels</strong> (Football 2021–2026 · NHL 2023–2026 · NBA 2010–2024)
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-2 text-xs mono">
+        <span class="px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">⚽ 9 662 matchs</span>
+        <span class="px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">🏒 3 936 matchs</span>
+        <span class="px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">🏀 16 658 matchs</span>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex gap-2 overflow-x-auto pb-1 whitespace-nowrap" role="tablist">
+      <button class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer" data-tab="overview" data-active="true">Vue d'ensemble &amp; Patterns</button>
+      <button class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer" data-tab="football" data-active="false">⚽ Football · Dixon-Coles &amp; EV</button>
+      <button class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer" data-tab="corners" data-active="false">🚩 Football · Corners (NB)</button>
+      <button class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer" data-tab="nhl" data-active="false">🏒 Hockey · NHL &amp; OT/SO</button>
+      <button class="tab-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer" data-tab="nba" data-active="false">🏀 Basket · NBA &amp; 4 Facteurs</button>
+    </nav>
+
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="space-y-4">
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)]">Biais Outsiders (&gt;5.0)</div>
+          <div class="text-xl font-bold mono text-[var(--error)] mt-1">-34.3% ROI</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">p &lt; 0.0001 (n=537 dom.)</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)]">Steam / CLV (&gt;+3%)</div>
+          <div class="text-xl font-bold mono text-[var(--success)] mt-1">+7.9% ROI</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">à l'ouverture (p=0.068)</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)]">Fatigue Back-to-Back</div>
+          <div class="text-xl font-bold mono text-[var(--primary)] mt-1">+11 à +12 pts</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">NHL (+12.3) &amp; NBA (+11.0)</div>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)]">NBA Total (Top vs Bot 20%)</div>
+          <div class="text-xl font-bold mono text-[var(--success)] mt-1">71.4% vs 27.3%</div>
+          <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Over médiane 225 pts</div>
+        </div>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <!-- FLB Chart -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-semibold">Biais Favorite-Longshot (Football, 6 010 matchs)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">ROI réel à mise fixe selon la tranche de cote de clôture</p>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)]">1X2</span>
+          </div>
+          <div id="chart-flb" class="w-full overflow-x-auto"></div>
+        </div>
+
+        <!-- Back-to-Back Chart -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <div class="flex items-start justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-sm font-semibold">Impact Fatigue Back-to-Back (% Victoire Domicile)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Comparaison réelle sur 3 936 matchs NHL et 16 516 matchs NBA</p>
+            </div>
+            <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)]">Pattern fort</span>
+          </div>
+          <div id="chart-b2b" class="w-full overflow-x-auto"></div>
+        </div>
+      </div>
+
+      <!-- Model Accuracy & Scientific Honesty Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 overflow-x-auto">
+        <h2 class="text-sm font-semibold mb-1">Verdict hors échantillon : ce qui marche vs ce qui échoue</h2>
+        <p class="text-xs text-[var(--muted-foreground)] mb-3">Le Log-Loss mesure la qualité des probabilités (plus bas = meilleur). Un poids optimal w=0 contre Pinnacle prouve qu'un modèle simple ne bat pas seul la cote de clôture.</p>
+        <table class="w-full text-xs sm:text-sm text-left border-collapse mono">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+              <th class="py-2 pr-3 font-medium">Sport / Marché</th>
+              <th class="py-2 px-2 font-medium">Test (n)</th>
+              <th class="py-2 px-2 font-medium">Baseline</th>
+              <th class="py-2 px-2 font-medium">Notre Modèle</th>
+              <th class="py-2 px-2 font-medium">Marché No-Vig</th>
+              <th class="py-2 pl-2 font-medium">Constat clé</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            <tr>
+              <td class="py-2 pr-3 font-sans font-medium">⚽ Football 1X2 (Dixon-Coles)</td>
+              <td class="py-2 px-2">6 010</td>
+              <td class="py-2 px-2">1.0741</td>
+              <td class="py-2 px-2 text-[var(--primary)]">0.9864 (52.7%)</td>
+              <td class="py-2 px-2 font-semibold">0.9635 (54.6%)</td>
+              <td class="py-2 pl-2 font-sans text-[var(--muted-foreground)]">Score exact top-1 : 12.7% · ROI naïf EV&gt;5% : -12.1%</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-sans font-medium">⚽ Football Corners O/U 9.5</td>
+              <td class="py-2 px-2">5 881</td>
+              <td class="py-2 px-2">0.6932</td>
+              <td class="py-2 px-2 text-[var(--success)]">0.6864 (NB)</td>
+              <td class="py-2 px-2">—</td>
+              <td class="py-2 pl-2 font-sans text-[var(--muted-foreground)]">Surdispersion 1.169 · Top vs Bot 20% : +16.5 pts</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-sans font-medium">🏒 NHL Vainqueur (Elo + Poisson)</td>
+              <td class="py-2 px-2">2 624</td>
+              <td class="py-2 px-2">0.6896</td>
+              <td class="py-2 px-2 text-[var(--primary)]">0.6769 (56.4%)</td>
+              <td class="py-2 px-2">—</td>
+              <td class="py-2 pl-2 font-sans text-[var(--muted-foreground)]">Sous-dispersion 0.863 · 22.1% OT/SO · B2B : +12.3 pts</td>
+            </tr>
+            <tr>
+              <td class="py-2 pr-3 font-sans font-medium">🏀 NBA Vainqueur (Elo + 4F)</td>
+              <td class="py-2 px-2">5 829</td>
+              <td class="py-2 px-2">0.6903</td>
+              <td class="py-2 px-2 text-[var(--success)]">0.6320 (64.7%)</td>
+              <td class="py-2 px-2">—</td>
+              <td class="py-2 pl-2 font-sans text-[var(--muted-foreground)]">4 Facteurs R²=0.944 · Total MAE 14.8 pts (vs 23.5)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Key Takeaways -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <div class="font-semibold text-[var(--error)] mb-1">⚠️ Piège n°1 : le faux « Edge »</div>
+          <p class="text-[var(--muted-foreground)]">Parier sur la simple différence entre Dixon-Coles (buts passés) et les cotes de clôture Pinnacle fait perdre <strong class="text-[var(--foreground)]">-11.6% à -16.3% de ROI</strong>. Le marché intègre déjà blessures, compositions et xG.</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <div class="font-semibold text-[var(--success)] mb-1">✓ Vraie corrélation : xG &amp; Tirs cadrés</div>
+          <p class="text-[var(--muted-foreground)]">Sur 754 matchs 2026–27, la corrélation buts/tirs cadrés (<strong class="text-[var(--foreground)]">r = 0.603</strong>) égale celle des vrais xG (<strong class="text-[var(--foreground)]">r = 0.600</strong>). Ajouter les tirs cadrés réduit le Log-Loss de 1.0061 à 0.9955.</p>
+        </div>
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+          <div class="font-semibold text-[var(--primary)] mb-1">🎯 Choisir la bonne loi</div>
+          <p class="text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">Dixon-Coles</strong> (buts foot, ρ&lt;0) · <strong class="text-[var(--foreground)]">Binomiale Négative</strong> (corners, surdispersés 1.17) · <strong class="text-[var(--foreground)]">Poisson rég. + OT</strong> (NHL, sous-dispersé 0.86) · <strong class="text-[var(--foreground)]">Normale bivariée</strong> (NBA).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: FOOTBALL DIXON-COLES -->
+    <section id="tab-football" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold">Simulateur Dixon-Coles, Score Exact &amp; Critère de Kelly</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">P(X=x, Y=y) = τ(x,y; λ,μ,ρ) · Poisson(x; λ) · Poisson(y; μ)</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button onclick="setDcPreset(2.15, 0.95, -0.10, 1.55, 4.30, 5.80, 1.72, 2.15)" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--secondary)] hover:opacity-80 cursor-pointer">Arsenal–Wolves</button>
+            <button onclick="setDcPreset(2.65, 1.10, -0.07, 1.38, 5.40, 7.20, 1.42, 2.95)" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--secondary)] hover:opacity-80 cursor-pointer">Bayern–Dortmund</button>
+            <button onclick="setDcPreset(2.40, 0.90, -0.02, 1.40, 4.90, 7.50, 1.52, 2.55)" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--secondary)] hover:opacity-80 cursor-pointer">PSG–OM</button>
+            <button onclick="setDcPreset(1.30, 1.05, 0.01, 2.35, 3.20, 3.25, 2.25, 1.66)" class="px-2 py-1 rounded border border-[var(--border)] bg-[var(--secondary)] hover:opacity-80 cursor-pointer">Match fermé Serie A</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Controls -->
+          <div class="lg:col-span-5 space-y-3 text-xs sm:text-sm">
+            <div class="space-y-2.5 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-medium text-xs text-[var(--muted-foreground)] uppercase">Paramètres du modèle</div>
+              <div>
+                <div class="flex justify-between"><span>λ Buts attendus Domicile</span><span id="dc-lam-val" class="mono font-semibold">1.80</span></div>
+                <input id="dc-lam" type="range" min="0.4" max="3.8" step="0.05" value="1.80" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between"><span>μ Buts attendus Extérieur</span><span id="dc-mu-val" class="mono font-semibold">1.10</span></div>
+                <input id="dc-mu" type="range" min="0.3" max="3.2" step="0.05" value="1.10" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between"><span>ρ Correction Dixon-Coles (0-0 / 1-1)</span><span id="dc-rho-val" class="mono font-semibold">-0.07</span></div>
+                <input id="dc-rho" type="range" min="-0.18" max="0.10" step="0.01" value="-0.07" class="w-full" />
+              </div>
+            </div>
+
+            <div class="space-y-2 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-medium text-xs text-[var(--muted-foreground)] uppercase">Cotes du Bookmaker (pour calcul EV &amp; Kelly)</div>
+              <div class="grid grid-cols-3 gap-2">
+                <label class="block text-xs">1 (Dom.)
+                  <input id="odd-h" type="number" step="0.05" min="1.05" value="1.85" class="mt-1 w-full px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] mono" />
+                </label>
+                <label class="block text-xs">X (Nul)
+                  <input id="odd-d" type="number" step="0.05" min="1.05" value="3.70" class="mt-1 w-full px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] mono" />
+                </label>
+                <label class="block text-xs">2 (Ext.)
+                  <input id="odd-a" type="number" step="0.05" min="1.05" value="4.20" class="mt-1 w-full px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] mono" />
+                </label>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <label class="block text-xs">Over 2.5 buts
+                  <input id="odd-o25" type="number" step="0.05" min="1.05" value="1.80" class="mt-1 w-full px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] mono" />
+                </label>
+                <label class="block text-xs">Under 2.5 buts
+                  <input id="odd-u25" type="number" step="0.05" min="1.05" value="2.05" class="mt-1 w-full px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] mono" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Output Metrics -->
+            <div id="dc-ev-table" class="space-y-1.5 text-xs mono"></div>
+          </div>
+
+          <!-- Heatmap -->
+          <div class="lg:col-span-7 space-y-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center mono text-xs">
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)] font-sans">Victoire 1</div>
+                <div id="dc-pH" class="text-base font-bold text-[var(--primary)] mt-0.5">—</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)] font-sans">Nul X</div>
+                <div id="dc-pD" class="text-base font-bold mt-0.5">—</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)] font-sans">Victoire 2</div>
+                <div id="dc-pA" class="text-base font-bold mt-0.5">—</div>
+              </div>
+              <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+                <div class="text-[var(--muted-foreground)] font-sans">Over 2.5 / BTTS</div>
+                <div id="dc-ou" class="text-sm font-bold text-[var(--success)] mt-1">—</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center text-xs text-[var(--muted-foreground)] mb-1.5">
+                <span>Matrice de probabilité du score exact (Domicile en ligne, Extérieur en colonne)</span>
+                <span id="dc-top-score" class="mono font-semibold text-[var(--foreground)]"></span>
+              </div>
+              <div id="dc-heatmap" class="overflow-x-auto"></div>
+            </div>
+
+            <div class="text-xs text-[var(--muted-foreground)] bg-[var(--background)] border border-[var(--border)] rounded-lg p-2.5">
+              <strong class="text-[var(--foreground)]">Paramètres calibrés (2021–2026) :</strong>
+              Bundesliga <span class="mono">ρ=-0.066</span> (3.20 buts/m, 61.7% O2.5) ·
+              Premier League <span class="mono">ρ=-0.104</span> (2.92 buts/m, 56.1% O2.5) ·
+              Ligue 1 <span class="mono">ρ=-0.019</span> (2.83 buts/m, 53.5% O2.5) ·
+              Serie A <span class="mono">ρ=+0.014</span> (2.64 buts/m, 49.8% O2.5) ·
+              La Liga <span class="mono">ρ=-0.054</span> (2.63 buts/m, 48.2% O2.5)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CORNERS -->
+    <section id="tab-corners" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 text-xs sm:text-sm">
+          <h2 class="text-sm sm:text-base font-semibold">Prédicteur de Corners — Loi Binomiale Négative</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Les corners réels sont <strong>surdispersés</strong> (<span class="mono">Var/Mean = 1.169</span> sur 9 661 matchs). La loi Binomiale Négative évite de sous-estimer les matchs à très haut ou très bas nombre de corners.</p>
+
+          <div class="space-y-2.5 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div>
+              <div class="flex justify-between"><span>λ Corners attendus (Total match)</span><span id="cr-mean-val" class="mono font-semibold">10.30</span></div>
+              <input id="cr-mean" type="range" min="6.5" max="14.5" step="0.1" value="10.30" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between"><span>Surdispersion r (plus petit = queues épaisses)</span><span id="cr-r-val" class="mono font-semibold">57</span></div>
+              <input id="cr-r" type="range" min="15" max="200" step="5" value="57" class="w-full" />
+            </div>
+          </div>
+
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1 text-xs">
+            <div class="font-semibold">Pattern réel mesuré (5 881 matchs hors échantillon)</div>
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Corrélation écart tirs / écart corners</span><span class="mono font-bold text-[var(--success)]">r = +0.643</span></div>
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Top 20% prédit → Over 9.5 réel</span><span class="mono font-bold">57.6%</span></div>
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Bot 20% prédit → Over 9.5 réel</span><span class="mono font-bold">41.1%</span></div>
+            <div class="flex justify-between"><span class="text-[var(--muted-foreground)]">Écart prédictif (Over 9.5)</span><span class="mono font-bold text-[var(--primary)]">+16.5 pts</span></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+          <h3 class="text-sm font-semibold">Probabilités Over/Under : Poisson vs Binomiale Négative</h3>
+          <div id="cr-table" class="overflow-x-auto"></div>
+
+          <h3 class="text-sm font-semibold pt-2 border-t border-[var(--border)]">Statistiques réelles par championnat (2021–2026)</h3>
+          <table class="w-full text-xs text-left border-collapse mono">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-1.5 font-sans">Ligue</th>
+                <th class="py-1.5">Moyenne</th>
+                <th class="py-1.5">Dom / Ext</th>
+                <th class="py-1.5">Over 9.5</th>
+                <th class="py-1.5">Over 10.5</th>
+                <th class="py-1.5">Var/Mean</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr><td class="py-1.5 font-sans font-medium">Premier League (E0)</td><td>10.29</td><td>5.62 / 4.67</td><td class="text-[var(--success)] font-semibold">57.5%</td><td>45.7%</td><td>1.115</td></tr>
+              <tr><td class="py-1.5 font-sans font-medium">Bundesliga (D1)</td><td>9.79</td><td>5.42 / 4.37</td><td>51.3%</td><td>39.8%</td><td>1.127</td></tr>
+              <tr><td class="py-1.5 font-sans font-medium">La Liga (SP1)</td><td>9.54</td><td>5.40 / 4.15</td><td>48.2%</td><td>36.6%</td><td>1.171</td></tr>
+              <tr><td class="py-1.5 font-sans font-medium">Ligue 1 (F1)</td><td>9.47</td><td>5.16 / 4.31</td><td>46.4%</td><td>34.5%</td><td>1.154</td></tr>
+              <tr><td class="py-1.5 font-sans font-medium">Serie A (I1)</td><td>9.39</td><td>5.19 / 4.20</td><td>46.5%</td><td>35.1%</td><td class="text-[var(--warning)] font-semibold">1.224</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: NHL -->
+    <section id="tab-nhl" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 text-xs sm:text-sm">
+          <h2 class="text-sm sm:text-base font-semibold">Simulateur NHL — Poisson Temps Réglementaire + OT/SO</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Sépare la loi de Poisson sur les 60 min réglementaires (<span class="mono">μ₀ = 2.90 buts/éq</span>) et la résolution de l'égalité (22.1% des matchs finissent en OT/SO avec +1 but max).</p>
+          <div class="space-y-2.5 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div>
+              <div class="flex justify-between"><span>λ Buts rég. attendus Domicile</span><span id="nhl-lam-val" class="mono font-semibold">3.10</span></div>
+              <input id="nhl-lam" type="range" min="1.6" max="4.5" step="0.05" value="3.10" class="w-full" />
+            </div>
+            <div>
+              <div class="flex justify-between"><span>μ Buts rég. attendus Extérieur</span><span id="nhl-mu-val" class="mono font-semibold">2.75</span></div>
+              <input id="nhl-mu" type="range" min="1.6" max="4.5" step="0.05" value="2.75" class="w-full" />
+            </div>
+            <div class="flex flex-wrap gap-4 pt-1 text-xs">
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="nhl-b2b-h" type="checkbox" class="accent-[var(--primary)]" /> Domicile en Back-to-Back</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="nhl-b2b-a" type="checkbox" class="accent-[var(--primary)]" /> Extérieur en Back-to-Back</label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center mono text-xs">
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-sans text-[var(--muted-foreground)]">Victoire Dom.</div>
+              <div id="nhl-pwin" class="text-base font-bold text-[var(--primary)] mt-0.5">—</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-sans text-[var(--muted-foreground)]">Prob. OT/SO</div>
+              <div id="nhl-pot" class="text-base font-bold text-[var(--warning)] mt-0.5">—</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-sans text-[var(--muted-foreground)]">Over 5.5</div>
+              <div id="nhl-o55" class="text-base font-bold mt-0.5">—</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-sans text-[var(--muted-foreground)]">Over 6.5</div>
+              <div id="nhl-o65" class="text-base font-bold mt-0.5">—</div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs space-y-1">
+            <div class="font-semibold">Scores exacts les plus probables (modèle)</div>
+            <div id="nhl-top-scores" class="flex flex-wrap gap-2 mono pt-1"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h3 class="text-sm font-semibold">Découvertes réelles NHL (3 saisons : 2023–2026)</h3>
+          <table class="w-full text-xs text-left border-collapse mono">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-1.5 font-sans">Saison</th>
+                <th class="py-1.5">% Dom.</th>
+                <th class="py-1.5">% OT/SO</th>
+                <th class="py-1.5">Moy. buts</th>
+                <th class="py-1.5">O5.5</th>
+                <th class="py-1.5">O6.5</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              <tr><td class="py-1.5 font-sans">2023–24</td><td>54.1%</td><td>20.7%</td><td>6.23</td><td>57.3%</td><td>45.7%</td></tr>
+              <tr><td class="py-1.5 font-sans">2024–25</td><td>56.3%</td><td>20.7%</td><td>6.08</td><td>53.7%</td><td>42.3%</td></tr>
+              <tr><td class="py-1.5 font-sans">2025–26</td><td>52.2%</td><td class="text-[var(--warning)] font-semibold">24.9%</td><td>6.25</td><td>57.3%</td><td>46.9%</td></tr>
+            </tbody>
+          </table>
+
+          <div class="pt-2 border-t border-[var(--border)]">
+            <h4 class="text-xs font-semibold text-[var(--muted-foreground)] uppercase mb-2">Scores exacts réels les plus fréquents (3 936 matchs)</h4>
+            <div class="flex flex-wrap gap-2 text-xs mono">
+              <span class="px-2.5 py-1 rounded bg-[var(--secondary)] border border-[var(--border)]"><strong>3-2</strong> : 6.9%</span>
+              <span class="px-2.5 py-1 rounded bg-[var(--secondary)] border border-[var(--border)]"><strong>2-3</strong> : 6.1%</span>
+              <span class="px-2.5 py-1 rounded bg-[var(--secondary)] border border-[var(--border)]"><strong>4-3</strong> : 6.0%</span>
+              <span class="px-2.5 py-1 rounded bg-[var(--secondary)] border border-[var(--border)]"><strong>3-4</strong> : 5.8%</span>
+              <span class="px-2.5 py-1 rounded bg-[var(--secondary)] border border-[var(--border)]"><strong>4-1</strong> : 4.3%</span>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-[var(--border)]">
+            <h4 class="text-xs font-semibold text-[var(--muted-foreground)] uppercase mb-2">Top 8 Elo NHL (fin 2025–26)</h4>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs mono">
+              <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>COL</span><strong>1598</strong></div>
+              <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>CAR</span><strong>1582</strong></div>
+              <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>DAL</span><strong>1571</strong></div>
+              <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>TBL</span><strong>1569</strong></div>
+              <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>BUF</span><strong>1567</strong></div>
+              <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>OTT</span><strong>1545</strong></div>
+              <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>MTL</span><strong>1545</strong></div>
+              <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)] flex justify-between"><span>WSH</span><strong>1534</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: NBA -->
+    <section id="tab-nba" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 text-xs sm:text-sm">
+          <h2 class="text-sm sm:text-base font-semibold">Simulateur NBA — Score, Spread &amp; Total (Normale Bivariée)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Écart-type résiduel calibré hors échantillon (2019–2024) : <span class="mono">σ_marge = 13.66 pts</span>, <span class="mono">σ_total = 18.70 pts</span>.</p>
+          <div class="space-y-2.5 p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <div class="flex justify-between"><span>ORtg Dom.</span><span id="nba-ho-val" class="mono font-semibold">117</span></div>
+                <input id="nba-ho" type="range" min="104" max="125" step="0.5" value="117" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between"><span>DRtg Dom.</span><span id="nba-hd-val" class="mono font-semibold">111</span></div>
+                <input id="nba-hd" type="range" min="104" max="125" step="0.5" value="111" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between"><span>ORtg Ext.</span><span id="nba-ao-val" class="mono font-semibold">114</span></div>
+                <input id="nba-ao" type="range" min="104" max="125" step="0.5" value="114" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between"><span>DRtg Ext.</span><span id="nba-ad-val" class="mono font-semibold">114</span></div>
+                <input id="nba-ad" type="range" min="104" max="125" step="0.5" value="114" class="w-full" />
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between"><span>Pace combiné (possessions / 48 min)</span><span id="nba-pace-val" class="mono font-semibold">99.5</span></div>
+              <input id="nba-pace" type="range" min="92" max="106" step="0.5" value="99.5" class="w-full" />
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs pt-1">
+              <label class="block">Ligne Handicap (Dom.)
+                <input id="nba-spread" type="number" step="0.5" value="-4.5" class="mt-1 w-full px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] mono" />
+              </label>
+              <label class="block">Ligne Total O/U
+                <input id="nba-line" type="number" step="0.5" value="226.5" class="mt-1 w-full px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] mono" />
+              </label>
+            </div>
+            <div class="flex flex-wrap gap-4 text-xs">
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="nba-b2b-h" type="checkbox" class="accent-[var(--primary)]" /> Dom. Back-to-Back (-1.9 pts)</label>
+              <label class="flex items-center gap-1.5 cursor-pointer"><input id="nba-b2b-a" type="checkbox" class="accent-[var(--primary)]" /> Ext. Back-to-Back (+1.9 pts)</label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center mono text-xs">
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-sans text-[var(--muted-foreground)]">Score exact prédit</div>
+              <div id="nba-score" class="text-sm font-bold text-[var(--primary)] mt-1">—</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-sans text-[var(--muted-foreground)]">Victoire Dom.</div>
+              <div id="nba-pwin" class="text-base font-bold mt-0.5">—</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-sans text-[var(--muted-foreground)]">Couvre Spread</div>
+              <div id="nba-pspread" class="text-base font-bold mt-0.5">—</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-sans text-[var(--muted-foreground)]">Prob. Over</div>
+              <div id="nba-pover" class="text-base font-bold text-[var(--success)] mt-0.5">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+          <div>
+            <h3 class="text-sm font-semibold">Les 4 Facteurs de Dean Oliver (poids empiriques, R² = 0.944)</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mb-2">Mesurés sur 16 516 matchs NBA (2010–2024)</p>
+            <div class="space-y-2 text-xs">
+              <div>
+                <div class="flex justify-between mb-0.5"><span><strong>eFG%</strong> — Efficacité au tir (inclut bonus 3 pts)</span><span class="mono font-bold">47.7%</span></div>
+                <div class="h-2.5 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full" style="width:47.7%;background:var(--chart-1)"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-0.5"><span><strong>TOV%</strong> — Pertes de balle / 100 possessions</span><span class="mono font-bold">22.1%</span></div>
+                <div class="h-2.5 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full" style="width:22.1%;background:var(--chart-2)"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-0.5"><span><strong>ORB%</strong> — Rebonds offensifs captés</span><span class="mono font-bold">20.1%</span></div>
+                <div class="h-2.5 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full" style="width:20.1%;background:var(--chart-3)"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-0.5"><span><strong>FTR</strong> — Lancer-francs obtenus par tir tenté</span><span class="mono font-bold">10.0%</span></div>
+                <div class="h-2.5 rounded-full bg-[var(--background)] overflow-hidden"><div class="h-full rounded-full" style="width:10.0%;background:var(--chart-4)"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-[var(--border)]">
+            <h3 class="text-sm font-semibold mb-1">Révolution NBA (2010–2024) : Total points &amp; Tirs à 3 pts</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mb-2">Le total moyen est passé de 199.1 à 228.4 pts (+29.3 pts), tandis que l'avantage domicile a chuté de 60.4% à 54.3%.</p>
+            <div id="chart-nba-era" class="w-full overflow-x-auto"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-xs text-[var(--muted-foreground)] text-center py-2">
+      Sources réelles : football-data.co.uk (5 grands championnats européens, 2021–déc. 2026) · API officielle NHL (2023–2026) · NBA regular season totals (2010–2024). Aucun pari n'est garanti rentable : ces modèles quantifient l'incertitude et détectent l'efficience des marchés.
+    </footer>
+  </div>
+
+  <script>
+    // ---- Tab Switching ----
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => b.dataset.active = (b === btn) ? 'true' : 'false');
+        document.querySelectorAll('main section, body > div > section').forEach(sec => {
+          sec.classList.toggle('hidden', sec.id !== 'tab-' + target);
+        });
+      });
+    });
+
+    // ---- Math Helpers ----
+    function factorial(n) {
+      let r = 1;
+      for (let i = 2; i <= n; i++) r *= i;
+      return r;
+    }
+    function poisPmf(k, lam) {
+      return Math.exp(-lam) * Math.pow(lam, k) / factorial(k);
+    }
+    function logGamma(z) {
+      const p = [676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+      if (z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - logGamma(1 - z);
+      z -= 1;
+      let x = 0.99999999999980993;
+      for (let i = 0; i < p.length; i++) x += p[i] / (z + i + 1);
+      const t = z + p.length - 0.5;
+      return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+    }
+    function nbPmf(k, r, mu) {
+      const p = r / (r + mu);
+      return Math.exp(logGamma(k + r) - logGamma(r) - logGamma(k + 1) + r * Math.log(p) + k * Math.log(1 - p));
+    }
+    function normCdf(x) {
+      const t = 1 / (1 + 0.2316419 * Math.abs(x));
+      const d = 0.3989423 * Math.exp(-x * x / 2);
+      const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+      return x > 0 ? 1 - p : p;
+    }
+
+    // ---- SVG Charts (Overview & NBA) ----
+    function renderFLBChart() {
+      const data = [
+        { label: '1.0–1.4', roi: 0.05 },
+        { label: '1.4–1.8', roi: -1.55 },
+        { label: '1.8–2.3', roi: -2.30 },
+        { label: '2.3–3.0', roi: -3.95 },
+        { label: '3.0–4.5', roi: -4.31 },
+        { label: '4.5–8.0', roi: -9.88 },
+        { label: '8.0–50', roi: -34.53 },
+      ];
+      const w = 480, h = 210, padL = 42, padR = 12, padT = 18, padB = 34;
+      const maxAbs = 38;
+      const zeroY = padT + (5 / (maxAbs + 5)) * (h - padT - padB);
+      const bw = (w - padL - padR) / data.length;
+      let bars = '';
+      data.forEach((d, i) => {
+        const x = padL + i * bw + bw * 0.16;
+        const barW = bw * 0.68;
+        const scale = (h - padT - padB) / (maxAbs + 5);
+        const bh = Math.max(2, Math.abs(d.roi) * scale);
+        const y = d.roi >= 0 ? zeroY - bh : zeroY;
+        const col = d.roi >= 0 ? 'var(--success)' : (d.roi < -10 ? 'var(--error)' : 'var(--chart-2)');
+        const txtY = d.roi >= 0 ? y - 4 : y + bh + 12;
+        bars += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${col}" />`;
+        bars += `<text x="${(x + barW/2).toFixed(1)}" y="${txtY.toFixed(1)}" text-anchor="middle" font-size="11" fill="var(--foreground)" font-weight="600">${d.roi > 0 ? '+' : ''}${d.roi.toFixed(1)}%</text>`;
+        bars += `<text x="${(x + barW/2).toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">${d.label}</text>`;
+      });
+      document.getElementById('chart-flb').innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto max-w-full">
+          <line x1="${padL}" y1="${zeroY.toFixed(1)}" x2="${w - padR}" y2="${zeroY.toFixed(1)}" stroke="var(--border)" stroke-width="1.5"/>
+          <text x="6" y="${zeroY + 4}" font-size="11" fill="var(--muted-foreground)">0%</text>
+          <text x="2" y="${h - padB - 6}" font-size="11" fill="var(--muted-foreground)">-35%</text>
+          ${bars}
+        </svg>`;
+    }
+
+    function renderB2BChart() {
+      const groups = [
+        { sport: 'NHL (n=3 936)', hB2B: 48.85, both: 52.97, aB2B: 61.17 },
+        { sport: 'NBA (n=16 516)', hB2B: 51.26, both: 56.91, aB2B: 62.25 },
+      ];
+      const w = 480, h = 210, padL = 42, padR = 12, padT = 30, padB = 34;
+      const minV = 42, maxV = 66;
+      const yPos = v => padT + (maxV - v) / (maxV - minV) * (h - padT - padB);
+      let body = '';
+      [45, 50, 55, 60, 65].forEach(t => {
+        const y = yPos(t);
+        body += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="1"/>`;
+        body += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="var(--muted-foreground)">${t}%</text>`;
+      });
+      const gw = (w - padL - padR) / groups.length;
+      groups.forEach((g, gi) => {
+        const cx = padL + gi * gw + gw / 2;
+        const items = [
+          { v: g.hB2B, dx: -52, col: 'var(--error)' },
+          { v: g.both, dx: -12, col: 'var(--muted-foreground)' },
+          { v: g.aB2B, dx: 28, col: 'var(--success)' },
+        ];
+        items.forEach(it => {
+          const y = yPos(it.v);
+          const bh = yPos(minV) - y;
+          body += `<rect x="${cx + it.dx}" y="${y.toFixed(1)}" width="34" height="${bh.toFixed(1)}" rx="3" fill="${it.col}" />`;
+          body += `<text x="${cx + it.dx + 17}" y="${(y - 4).toFixed(1)}" text-anchor="middle" font-size="11" fill="var(--foreground)" font-weight="600">${it.v.toFixed(1)}%</text>`;
+        });
+        body += `<text x="${cx}" y="${h - 8}" text-anchor="middle" font-size="12" fill="var(--foreground)" font-weight="600">${g.sport}</text>`;
+      });
+      document.getElementById('chart-b2b').innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto max-w-full">
+          <g font-size="11">
+            <rect x="46" y="4" width="10" height="10" rx="2" fill="var(--error)"/><text x="60" y="13" fill="var(--muted-foreground)">Dom. B2B</text>
+            <rect x="130" y="4" width="10" height="10" rx="2" fill="var(--muted-foreground)"/><text x="144" y="13" fill="var(--muted-foreground)">Les 2 reposés</text>
+            <rect x="235" y="4" width="10" height="10" rx="2" fill="var(--success)"/><text x="249" y="13" fill="var(--muted-foreground)">Ext. B2B</text>
+          </g>
+          ${body}
+        </svg>`;
+    }
+
+    function renderNbaEraChart() {
+      const pts = [
+        ['10-11', 199.1, 18.0], ['11-12', 192.5, 18.4], ['12-13', 196.3, 20.0],
+        ['13-14', 202.0, 21.5], ['14-15', 200.0, 22.4], ['15-16', 205.3, 24.1],
+        ['16-17', 211.2, 27.0], ['17-18', 212.7, 29.0], ['18-19', 222.4, 32.0],
+        ['19-20', 223.6, 34.1], ['20-21', 224.2, 34.6], ['21-22', 221.2, 35.2],
+        ['22-23', 229.4, 34.2], ['23-24', 228.4, 35.1],
+      ];
+      const w = 480, h = 190, padL = 38, padR = 34, padT = 18, padB = 30;
+      const xP = i => padL + i * (w - padL - padR) / (pts.length - 1);
+      const yTot = v => padT + (235 - v) / (235 - 188) * (h - padT - padB);
+      const y3p = v => padT + (38 - v) / (38 - 15) * (h - padT - padB);
+      const pathTot = pts.map((d, i) => `${i === 0 ? 'M' : 'L'}${xP(i).toFixed(1)},${yTot(d[1]).toFixed(1)}`).join(' ');
+      const path3p = pts.map((d, i) => `${i === 0 ? 'M' : 'L'}${xP(i).toFixed(1)},${y3p(d[2]).toFixed(1)}`).join(' ');
+      let labels = '';
+      pts.forEach((d, i) => {
+        if (i % 3 === 0 || i === pts.length - 1) {
+          labels += `<text x="${xP(i).toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="11" fill="var(--muted-foreground)">${d[0]}</text>`;
+        }
+      });
+      document.getElementById('chart-nba-era').innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto max-w-full">
+          <line x1="${padL}" y1="${yTot(200)}" x2="${w - padR}" y2="${yTot(200)}" stroke="var(--border)" stroke-dasharray="3,3"/>
+          <line x1="${padL}" y1="${yTot(220)}" x2="${w - padR}" y2="${yTot(220)}" stroke="var(--border)" stroke-dasharray="3,3"/>
+          <text x="4" y="${yTot(200)+4}" font-size="11" fill="var(--chart-1)">200</text>
+          <text x="4" y="${yTot(220)+4}" font-size="11" fill="var(--chart-1)">220</text>
+          <text x="${w - padR + 4}" y="${y3p(35)+4}" font-size="11" fill="var(--chart-3)">35</text>
+          <text x="${w - padR + 4}" y="${y3p(18)+4}" font-size="11" fill="var(--chart-3)">18</text>
+          <path d="${pathTot}" fill="none" stroke="var(--chart-1)" stroke-width="2.5"/>
+          <path d="${path3p}" fill="none" stroke="var(--chart-3)" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="${padL+4}" y="12" font-size="11" fill="var(--chart-1)" font-weight="600">— Total pts/match</text>
+          <text x="${padL+135}" y="12" font-size="11" fill="var(--chart-3)" font-weight="600">--- 3PA tentés/éq.</text>
+          ${labels}
+        </svg>`;
+    }
+
+    // ---- Football Dixon-Coles Calculator ----
+    function setDcPreset(lam, mu, rho, oh, od, oa, oo25, ou25) {
+      document.getElementById('dc-lam').value = lam;
+      document.getElementById('dc-mu').value = mu;
+      document.getElementById('dc-rho').value = rho;
+      document.getElementById('odd-h').value = oh;
+      document.getElementById('odd-d').value = od;
+      document.getElementById('odd-a').value = oa;
+      document.getElementById('odd-o25').value = oo25;
+      document.getElementById('odd-u25').value = ou25;
+      updateDC();
+    }
+
+    function updateDC() {
+      const lam = parseFloat(document.getElementById('dc-lam').value);
+      const mu = parseFloat(document.getElementById('dc-mu').value);
+      const rho = parseFloat(document.getElementById('dc-rho').value);
+      document.getElementById('dc-lam-val').textContent = lam.toFixed(2);
+      document.getElementById('dc-mu-val').textContent = mu.toFixed(2);
+      document.getElementById('dc-rho-val').textContent = (rho >= 0 ? '+' : '') + rho.toFixed(2);
+
+      const maxG = 8;
+      const mat = [];
+      let sum = 0;
+      for (let i = 0; i <= maxG; i++) {
+        mat[i] = [];
+        for (let j = 0; j <= maxG; j++) {
+          let tau = 1;
+          if (i === 0 && j === 0) tau = 1 - lam * mu * rho;
+          else if (i === 0 && j === 1) tau = 1 + lam * rho;
+          else if (i === 1 && j === 0) tau = 1 + mu * rho;
+          else if (i === 1 && j === 1) tau = 1 - rho;
+          const v = Math.max(1e-6, tau) * poisPmf(i, lam) * poisPmf(j, mu);
+          mat[i][j] = v;
+          sum += v;
+        }
+      }
+      let pH = 0, pD = 0, pA = 0, pO25 = 0, pBTTS = 0, bestP = 0, bestScore = '0-0';
+      for (let i = 0; i <= maxG; i++) {
+        for (let j = 0; j <= maxG; j++) {
+          mat[i][j] /= sum;
+          const p = mat[i][j];
+          if (i > j) pH += p; else if (i === j) pD += p; else pA += p;
+          if (i + j >= 3) pO25 += p;
+          if (i > 0 && j > 0) pBTTS += p;
+          if (p > bestP) { bestP = p; bestScore = `${i}-${j}`; }
+        }
+      }
+
+      document.getElementById('dc-pH').textContent = (pH * 100).toFixed(1) + '%';
+      document.getElementById('dc-pD').textContent = (pD * 100).toFixed(1) + '%';
+      document.getElementById('dc-pA').textContent = (pA * 100).toFixed(1) + '%';
+      document.getElementById('dc-ou').textContent = `${(pO25*100).toFixed(0)}% / ${(pBTTS*100).toFixed(0)}%`;
+      document.getElementById('dc-top-score').textContent = `Top: ${bestScore} (${(bestP*100).toFixed(1)}%)`;
+
+      // Heatmap 0..5 x 0..5
+      let html = '<table class="w-full text-xs mono border-separate border-spacing-1"><thead><tr><th></th>';
+      for (let j = 0; j <= 5; j++) html += `<th class="text-[var(--muted-foreground)] font-medium pb-1">${j}</th>`;
+      html += '</tr></thead><tbody>';
+      for (let i = 0; i <= 5; i++) {
+        html += `<tr><th class="text-[var(--muted-foreground)] font-medium pr-1">${i}</th>`;
+        for (let j = 0; j <= 5; j++) {
+          const p = mat[i][j];
+          const alpha = Math.min(0.95, p / Math.max(bestP, 0.08));
+          const isBest = (`${i}-${j}` === bestScore);
+          html += `<td class="heatmap-cell text-center rounded py-2 px-1 border ${isBest ? 'border-[var(--foreground)] font-bold' : 'border-transparent'}" style="background: color-mix(in srgb, var(--primary) ${Math.round(alpha*75)}%, var(--background)); color: ${alpha > 0.62 ? 'var(--primary-foreground)' : 'var(--foreground)'}">${(p*100).toFixed(1)}%</td>`;
+        }
+        html += '</tr>';
+      }
+      html += '</tbody></table>';
+      document.getElementById('dc-heatmap').innerHTML = html;
+
+      // EV & Quarter-Kelly Table
+      const markets = [
+        ['1 (Dom.)', pH, parseFloat(document.getElementById('odd-h').value) || 1],
+        ['X (Nul)', pD, parseFloat(document.getElementById('odd-d').value) || 1],
+        ['2 (Ext.)', pA, parseFloat(document.getElementById('odd-a').value) || 1],
+        ['Over 2.5', pO25, parseFloat(document.getElementById('odd-o25').value) || 1],
+        ['Under 2.5', 1 - pO25, parseFloat(document.getElementById('odd-u25').value) || 1],
+      ];
+      let evHtml = `<div class="grid grid-cols-4 text-[var(--muted-foreground)] font-sans pb-1 border-b border-[var(--border)]"><span>Marché</span><span class="text-right">Cote juste</span><span class="text-right">EV%</span><span class="text-right">¼ Kelly</span></div>`;
+      markets.forEach(([name, p, odd]) => {
+        const fair = (1 / Math.max(p, 1e-4)).toFixed(2);
+        const ev = (p * odd - 1) * 100;
+        const b = odd - 1;
+        const kelly = Math.max(0, (b * p - (1 - p)) / Math.max(b, 1e-4)) * 0.25 * 100;
+        const col = ev > 2 ? 'text-[var(--success)] font-bold' : (ev > 0 ? 'text-[var(--primary)]' : 'text-[var(--muted-foreground)]');
+        evHtml += `<div class="grid grid-cols-4 py-1 border-b border-[var(--border)]/50"><span class="font-sans">${name}</span><span class="text-right">${fair}</span><span class="text-right ${col}">${ev >= 0 ? '+' : ''}${ev.toFixed(1)}%</span><span class="text-right">${kelly > 0 ? kelly.toFixed(2) + '%' : '—'}</span></div>`;
+      });
+      document.getElementById('dc-ev-table').innerHTML = evHtml;
+    }
+
+    // ---- Corners Negative Binomial Calculator ----
+    function updateCorners() {
+      const mean = parseFloat(document.getElementById('cr-mean').value);
+      const r = parseFloat(document.getElementById('cr-r').value);
+      document.getElementById('cr-mean-val').textContent = mean.toFixed(2);
+      document.getElementById('cr-r-val').textContent = r.toFixed(0);
+      const lines = [7.5, 8.5, 9.5, 10.5, 11.5, 12.5];
+      let html = `<table class="w-full text-xs text-left border-collapse mono"><thead><tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]"><th class="py-1.5 font-sans">Ligne</th><th class="py-1.5">Over (Poisson)</th><th class="py-1.5">Over (Bin. Nég.)</th><th class="py-1.5">Under (Bin. Nég.)</th><th class="py-1.5">Cote juste Over</th></tr></thead><tbody class="divide-y divide-[var(--border)]">`;
+      lines.forEach(line => {
+        const kMax = Math.floor(line);
+        let cdfP = 0, cdfNB = 0;
+        for (let k = 0; k <= kMax; k++) { cdfP += poisPmf(k, mean); cdfNB += nbPmf(k, r, mean); }
+        const overP = Math.max(0, 1 - cdfP);
+        const overNB = Math.max(0, 1 - cdfNB);
+        html += `<tr><td class="py-1.5 font-sans font-medium">${line} corners</td><td>${(overP*100).toFixed(1)}%</td><td class="font-bold text-[var(--primary)]">${(overNB*100).toFixed(1)}%</td><td>${((1-overNB)*100).toFixed(1)}%</td><td>${(1/Math.max(overNB,1e-4)).toFixed(2)}</td></tr>`;
+      });
+      html += '</tbody></table>';
+      document.getElementById('cr-table').innerHTML = html;
+    }
+
+    // ---- NHL Calculator ----
+    function updateNHL() {
+      let lam = parseFloat(document.getElementById('nhl-lam').value);
+      let mu = parseFloat(document.getElementById('nhl-mu').value);
+      const bh = document.getElementById('nhl-b2b-h').checked ? 1 : 0;
+      const ba = document.getElementById('nhl-b2b-a').checked ? 1 : 0;
+      document.getElementById('nhl-lam-val').textContent = lam.toFixed(2);
+      document.getElementById('nhl-mu-val').textContent = mu.toFixed(2);
+      // Empirical B2B adjustment from fitted model (b_rest = 0.0942)
+      const diff = ba - bh;
+      lam *= Math.exp(0.0471 * diff);
+      mu *= Math.exp(-0.0471 * diff);
+      const maxG = 10;
+      let pRegH = 0, pOT = 0, pO55 = 0, pO65 = 0;
+      const otHomeShare = 0.525;
+      const finalScores = [];
+      const fmat = Array.from({ length: maxG + 1 }, () => Array(maxG + 1).fill(0));
+      for (let i = 0; i <= maxG; i++) {
+        for (let j = 0; j <= maxG; j++) {
+          const p = poisPmf(i, lam) * poisPmf(j, mu);
+          if (i > j) { pRegH += p; fmat[i][j] += p; }
+          else if (i === j) {
+            pOT += p;
+            if (i + 1 <= maxG) { fmat[i + 1][j] += p * otHomeShare; fmat[i][j + 1] += p * (1 - otHomeShare); }
+          } else { fmat[i][j] += p; }
+        }
+      }
+      for (let i = 0; i <= maxG; i++) {
+        for (let j = 0; j <= maxG; j++) {
+          const p = fmat[i][j];
+          if (i + j > 5.5) pO55 += p;
+          if (i + j > 6.5) pO65 += p;
+          finalScores.push({ s: `${i}-${j}`, p });
+        }
+      }
+      finalScores.sort((a, b) => b.p - a.p);
+      const pWin = pRegH + pOT * otHomeShare;
+      document.getElementById('nhl-pwin').textContent = (pWin * 100).toFixed(1) + '%';
+      document.getElementById('nhl-pot').textContent = (pOT * 100).toFixed(1) + '%';
+      document.getElementById('nhl-o55').textContent = (pO55 * 100).toFixed(1) + '%';
+      document.getElementById('nhl-o65').textContent = (pO65 * 100).toFixed(1) + '%';
+      document.getElementById('nhl-top-scores').innerHTML = finalScores.slice(0, 6).map(x =>
+        `<span class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)]"><strong>${x.s}</strong> ${(x.p*100).toFixed(1)}%</span>`
+      ).join('');
+    }
+
+    // ---- NBA Calculator ----
+    function updateNBA() {
+      const ho = parseFloat(document.getElementById('nba-ho').value);
+      const hd = parseFloat(document.getElementById('nba-hd').value);
+      const ao = parseFloat(document.getElementById('nba-ao').value);
+      const ad = parseFloat(document.getElementById('nba-ad').value);
+      const pace = parseFloat(document.getElementById('nba-pace').value);
+      const spread = parseFloat(document.getElementById('nba-spread').value) || 0;
+      const line = parseFloat(document.getElementById('nba-line').value) || 226.5;
+      const bh = document.getElementById('nba-b2b-h').checked ? 1 : 0;
+      const ba = document.getElementById('nba-b2b-a').checked ? 1 : 0;
+      document.getElementById('nba-ho-val').textContent = ho.toFixed(1);
+      document.getElementById('nba-hd-val').textContent = hd.toFixed(1);
+      document.getElementById('nba-ao-val').textContent = ao.toFixed(1);
+      document.getElementById('nba-ad-val').textContent = ad.toFixed(1);
+      document.getElementById('nba-pace-val').textContent = pace.toFixed(1);
+
+      const lgAvg = 114.0;
+      const homeAdv = 2.15; // 2023-24 real avg margin
+      const b2bAdj = 1.94 * (ba - bh); // exact empirical swing/2 = 3.89 / 2
+      const expRtgH = (ho * ad) / lgAvg;
+      const expRtgA = (ao * hd) / lgAvg;
+      const ptsH = (expRtgH * pace / 100) + homeAdv / 2 + b2bAdj / 2;
+      const ptsA = (expRtgA * pace / 100) - homeAdv / 2 - b2bAdj / 2;
+      const margin = ptsH - ptsA;
+      const total = ptsH + ptsA;
+      const pWin = normCdf(margin / 13.66);
+      const pCover = normCdf((margin + spread) / 13.66);
+      const pOver = normCdf((total - line) / 18.70);
+
+      document.getElementById('nba-score').textContent = `${Math.round(ptsH)} - ${Math.round(ptsA)}`;
+      document.getElementById('nba-pwin').textContent = (pWin * 100).toFixed(1) + '%';
+      document.getElementById('nba-pspread').textContent = (pCover * 100).toFixed(1) + '%';
+      document.getElementById('nba-pover').textContent = (pOver * 100).toFixed(1) + '%';
+    }
+
+    // Bind events
+    ['dc-lam','dc-mu','dc-rho','odd-h','odd-d','odd-a','odd-o25','odd-u25'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateDC);
+    });
+    ['cr-mean','cr-r'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateCorners);
+    });
+    ['nhl-lam','nhl-mu','nhl-b2b-h','nhl-b2b-a'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateNHL);
+      document.getElementById(id).addEventListener('change', updateNHL);
+    });
+    ['nba-ho','nba-hd','nba-ao','nba-ad','nba-pace','nba-spread','nba-line','nba-b2b-h','nba-b2b-a'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateNBA);
+      document.getElementById(id).addEventListener('change', updateNBA);
+    });
+
+    // Init
+    renderFLBChart();
+    renderB2BChart();
+    renderNbaEraChart();
+    updateDC();
+    updateCorners();
+    updateNHL();
+    updateNBA();
+  </script>
+</body>
+</html>
